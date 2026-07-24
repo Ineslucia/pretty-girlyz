@@ -243,7 +243,7 @@ if (audio) {
     loadSong(0);
 }
 
-// Digital photobook — images are numbered in assets/photobook from 01 to 40.
+// Digital photobook — images are numbered in assets/Photobook from 01 to 40.
 const photobookImage = $('#photobook-image');
 if (photobookImage) {
     const photobookPages = Array.from({ length: 40 }, (_, index) => {
@@ -255,7 +255,7 @@ if (photobookImage) {
     let currentPhotoPage = 0;
     const showPhotoPage = index => {
         currentPhotoPage = (index + photobookPages.length) % photobookPages.length;
-        photobookImage.src = `assets/photobook/${photobookPages[currentPhotoPage]}`;
+        photobookImage.src = `assets/Photobook/${photobookPages[currentPhotoPage]}`;
         photobookImage.alt = `Far but Near photobook page ${currentPhotoPage + 1}`;
         $('#photobook-count').textContent = `Page ${currentPhotoPage + 1} of ${photobookPages.length}`;
         photobookImage.animate([{ opacity: .15, transform: 'rotateY(10deg)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });

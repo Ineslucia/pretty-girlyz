@@ -42,6 +42,30 @@ $$('.site-footer strong').forEach(footerLogo => {
     footerLogo.insertAdjacentHTML('afterend', '<img class="footer-heart-sticker" src="assets/TwinklebunMoonkitty%20heart.png" alt="Twinklebun and Moonkitty in a heart">');
 });
 
+// Ruby mode: a darker version of the Pretty GirlyZ colour world.
+const themeKey = 'pretty-girlyz-theme';
+const applyTheme = theme => {
+    document.documentElement.dataset.theme = theme;
+    $$('.theme-toggle').forEach(button => {
+        const isRuby = theme === 'ruby';
+        button.setAttribute('aria-pressed', String(isRuby));
+        button.innerHTML = isRuby ? '☀ Pink mode' : '☾ Ruby mode';
+    });
+};
+$$('.nav').forEach(nav => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'theme-toggle';
+    button.setAttribute('aria-label', 'Switch colour theme');
+    nav.querySelector('.nav-toggle')?.before(button);
+    button.addEventListener('click', () => {
+        const nextTheme = document.documentElement.dataset.theme === 'ruby' ? 'pink' : 'ruby';
+        localStorage.setItem(themeKey, nextTheme);
+        applyTheme(nextTheme);
+    });
+});
+applyTheme(localStorage.getItem(themeKey) || 'pink');
+
 // Active nav link
 const page = location.pathname.split('/').pop() || 'index.html';
 $$('.nav-links').forEach(nav => {

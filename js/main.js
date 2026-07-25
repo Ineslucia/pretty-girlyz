@@ -220,6 +220,12 @@ const lyrics = {
     "09": "[Verse 1]\n\nHey you\nI’ve been meaning to say this\nSo I’m writing it down\nLike a letter I never send\nAll the late night talks\nLaughing over nothing at all\nYou saw every crack in me\nAnd never walked away\n\n\n[Pre-Chorus]\n’Cause genuine don’t come easy\nIt’s rare like shooting stars\nAnd somehow mine’s not next to me\nBut never really far\n\n \n\n[Chorus]\n\nThank you for your friendship\nYou mean the world to me\nIn a life that keeps on changing\nYou’re the part that stays and breathes\nI don’t always say it out loud\nSo I’m singing it honestly\nThank you for your friendship\nYou mean the world to me\n\n\n\nVerse 2\nWe don’t talk every single day\nBut we never let it fade\nWe make the time, we find the space\nNo matter how life rearranged\nPeople leave, even down the street\nFunny how that works out, isn’t it?\nThe ones who stay are sometimes\nHundreds of miles from where you sit\n\n\n\nPre-Chorus\nBuilt on words and patience\nOn respect and open lines\nOn “call me if you need me”\nAt any place, any time\n\n\nChorus\n\nThank you for your friendship\nYou mean the world to me\nIn a life that keeps on changing\nYou’re the part that stays and breathes\nI don’t always say it out loud\nSo I’m singing it honestly\nThank you for your friendship\nYou mean the world to me\n\n\n\nBridge\n\nIf I don’t say it enough\nPlease hear it now\nHear it clear\nYou are a gift I never earned\nBut I’m so glad you’re here\n\n\n\nSoft Breakdown\n\nPeople come and people go\nThat’s just how the story flows\nBut somehow you’re the constant light\nEven from the other side\n\n\n\n\nChorus\n\nThank you for your friendship\nYou mean the world to me\nJust a “hey, I love you” out of the blue\nA little reminder I’m thankful for you\nI don’t always say it out loud\nSo I’m singing it honestly\nThank you for your friendship\nYou mean the world to me\n\n\nOutro\n\nI don’t say this often\nI stumble on the words\nBut you’ve seen every version\nAll the best and all the worst\nThank you for your friendship\nIt means the world to me"
 };
 
+// Optional notes displayed above a song's full lyrics on lyrics.html.
+// Add another line here later if a different song gets an inspiration note.
+const lyricInspiration = {
+    "14": "Inspired by my birthday letter written by Iqra."
+};
+
 // Album player — put matching MP3 files in assets/audio. The names are easy to change here.
 const playlist = [
     ['01. Met By Chance', '01-met-by-chance.mp3'], 
@@ -295,10 +301,13 @@ if (photobookImage) {
     $('#photo-next').addEventListener('click', () => showPhotoPage(currentPhotoPage + 1));
     $('#photo-first').addEventListener('click', () => showPhotoPage(0));
     $('#photo-last').addEventListener('click', () => showPhotoPage(photobookPages.length - 1));
-    document.addEventListener('keydown', event => { if (event.key === 'ArrowLeft') showPhotoPage(currentPhotoPage - 1); if (event.key === 'ArrowRight') showPhotoPage(currentPhotoPage + 1); });
+    document.addEventListener('keydown', event => 
+        { if (event.key === 'ArrowLeft') showPhotoPage(currentPhotoPage - 1); if (event.key === 'ArrowRight') showPhotoPage(currentPhotoPage + 1); });
     let touchStartX = 0;
-    photobookImage.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].screenX; }, { passive: true });
-    photobookImage.addEventListener('touchend', event => { const distance = event.changedTouches[0].screenX - touchStartX; if (Math.abs(distance) > 40) showPhotoPage(currentPhotoPage + (distance < 0 ? 1 : -1)); }, { passive: true });
+    photobookImage.addEventListener('touchstart', event => 
+        { touchStartX = event.changedTouches[0].screenX; }, { passive: true });
+    photobookImage.addEventListener('touchend', event => 
+        { const distance = event.changedTouches[0].screenX - touchStartX; if (Math.abs(distance) > 40) showPhotoPage(currentPhotoPage + (distance < 0 ? 1 : -1)); }, { passive: true });
 }
 
 
@@ -405,6 +414,13 @@ $$('.lyric-sheet').forEach(sheet => {
     const trackNum = sheet.querySelector('summary span')?.textContent?.trim();
     const body = sheet.querySelector('.lyric-body');
     if (trackNum && body && lyrics[trackNum]) {
-        body.textContent = lyrics[trackNum];
+        body.replaceChildren();
+        if (lyricInspiration[trackNum]) {
+            const note = document.createElement('p');
+            note.className = 'lyric-inspiration';
+            note.textContent = lyricInspiration[trackNum];
+            body.append(note);
+        }
+        body.append(document.createTextNode(lyrics[trackNum]));
     }
 });

@@ -1,3 +1,5 @@
+This is part of a birthday gift for my bet friend.
+
 # Pretty GirlyZ — Far but Near
 
 This is a static website for the Pretty GirlyZ album project. It uses only HTML, CSS, JavaScript, images, and music files, so it works on GitHub Pages without a server.
@@ -28,29 +30,6 @@ pretty-girlyz-website/
     └── ...          Logos, stickers, album cover, and member photos
 ```
 
-## The three main files to edit
-
-### 1. Page text and pictures — `*.html`
-
-Each page has its own HTML file. This is where you change written text, headings, button names, image file names, and the order of sections.
-
-Example: to change an image, find an image line such as:
-
-```html
-<img src="assets/1.cover.jpg" alt="Pretty GirlyZ — Far but Near album cover">
-```
-
-Only change the filename inside `src="..."` if your new image is stored in the `assets` folder.
-
-### 2. Design and mobile layout — `css/style.css`
-
-This file controls the colours, fonts, spacing, animations, buttons, gallery, and phone layout. It is grouped with headings such as `/* Album Layout */` and `/* Mobile Responsiveness */` so related styles stay together.
-
-### 3. Interactions — `js/main.js`
-
-This file controls the loading screen, Ruby mode button, mobile menu, music player, lyric display, photobook arrows, gallery pop-up, secret symbols, and guestbook.
-
-The comments beginning with `//` explain what each part does. Avoid changing the code inside a section unless you want to change that feature.
 
 ## Adding new files
 
@@ -70,8 +49,6 @@ git add .
 git commit -m "Describe your change here"
 git push
 ```
-
-Wait a minute or two, then refresh your GitHub Pages website.
 
 ## Guestbook note
 

@@ -494,6 +494,7 @@ a {
 .lyric-sheet summary strong { font: 600 1.45rem 'Cormorant Garamond', serif; }
 .lyric-sheet summary small { font-size: .73rem; opacity: .75; }
 .lyric-body { white-space: pre-line; padding: 1.5rem 1.35rem 1.7rem 4.7rem; color: var(--ink); min-height: 115px; }
+.lyric-inspiration { margin: 0 0 1.15rem; padding: .7rem .85rem; border-left: 3px solid var(--gold); border-radius: 0 10px 10px 0; color: var(--ruby); background: #fff5f7; font: 600 .82rem/1.5 Poppins, sans-serif; white-space: normal; }
 @media(max-width:430px){.lyric-sheet summary{grid-template-columns:2.2rem 1fr auto;padding:.9rem}.lyric-body{padding:1.2rem}.lyric-sheet summary strong{font-size:1.2rem}}
 
 /* Digital photobook */

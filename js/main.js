@@ -121,7 +121,8 @@ $$('[data-find]').forEach(el => {
     if (finds.has(item)) {
         el.style.opacity = '.35';
     }
-    el.addEventListener('click', () => {
+    el.addEventListener('click', event => {
+        event.stopPropagation();
         const alreadyFound = finds.has(item);
         finds.add(item);
         localStorage.setItem('pgz-finds', JSON.stringify([...finds]));

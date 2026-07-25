@@ -1,4 +1,10 @@
-// Shortcuts
+// ============================================================
+// Pretty GirlyZ shared website interactions
+// This file is loaded by every page. Each section below controls
+// one feature, so you can find things without changing other parts.
+// ============================================================
+
+// Shortcuts: $ finds one element; $$ finds every matching element.
 const $ = s => document.querySelector(s);
 const $$ = s => document.querySelectorAll(s);
 

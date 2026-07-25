@@ -459,6 +459,8 @@ a {
   background: #fff;
 }
 
+.track-inspiration { display: block; margin-top: .22rem; color: var(--ruby); font: 500 .68rem/1.35 Poppins, sans-serif; opacity: .82; }
+
 /* Album audio player */
 .album-player { margin: .3rem 0 1.4rem; padding: 1.15rem; border-radius: 16px; color: #fff; background: linear-gradient(135deg, var(--ruby), #9a2044); box-shadow: 0 12px 26px rgba(102,2,31,.23); }
 .album-player h3 { color: #fff; font-size: 1.7rem; }

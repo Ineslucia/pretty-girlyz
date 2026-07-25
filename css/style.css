@@ -29,7 +29,7 @@
 .background-symbol { position: absolute; left: var(--x); top: var(--y); color: var(--ruby); font-size: var(--size); line-height: 1; opacity: .28; text-shadow: 0 0 12px #fff; animation: background-drift var(--duration) ease-in-out var(--delay) infinite alternate; }
 .background-symbol:nth-child(2n) { color: #b58bd0; }
 .background-symbol:nth-child(3n) { color: #d9b56b; }
-body > :not(.background-decor):not(.loading-screen):not(.modal) { position: relative; z-index: 1; }
+body > :not(.background-decor):not(.loading-screen):not(.modal):not(.site-header) { position: relative; z-index: 1; }
 @keyframes background-drift { from { transform: translate3d(0, 0, 0) rotate(-8deg); } to { transform: translate3d(14px, -28px, 0) rotate(12deg); } }
 @media(prefers-reduced-motion:reduce){.background-symbol{animation:none}}
 
@@ -1016,11 +1016,12 @@ html[data-theme="ruby"] .lyric-inspiration { color: #fff0f3; background: #3c0012
 
   .album-layout {
     grid-template-columns: 1fr;
+    gap: 1rem;
   }
 
   .album-cover {
     position: static;
-    max-width: 320px;
+    max-width: 250px;
     margin: 0 auto;
   }
 

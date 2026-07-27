@@ -672,6 +672,12 @@ a {
 }
 
 /* Gallery */
+.gallery-strip-decor { display: flex; align-items: flex-end; justify-content: center; gap: clamp(.7rem, 3vw, 2rem); margin: -1rem auto 2.8rem; }
+.gallery-strip-decor img { display: block; width: clamp(84px, 13vw, 145px); height: auto; border: 7px solid #fff; border-radius: 4px; box-shadow: 0 10px 22px rgba(102,2,31,.2); transition: transform .25s ease; }
+.gallery-strip-decor img:hover { transform: translateY(-8px) rotate(0deg); }
+.gallery-strip-decor .strip-one { transform: rotate(-7deg); }
+.gallery-strip-decor .strip-two { transform: rotate(4deg) translateY(.6rem); }
+.gallery-strip-decor .strip-three { transform: rotate(-3deg); }
 .gallery {
   grid-template-columns: repeat(4, 1fr);
   align-items: start;
@@ -1037,4 +1043,7 @@ html[data-theme="ruby"] .lyric-inspiration { color: #fff0f3; background: #3c0012
   .gallery {
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   }
+
+  .gallery-strip-decor { gap: .55rem; margin-bottom: 2rem; }
+  .gallery-strip-decor img { width: min(28vw, 110px); border-width: 4px; }
 }

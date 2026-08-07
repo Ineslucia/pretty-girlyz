@@ -1047,3 +1047,12 @@ html[data-theme="ruby"] .lyric-inspiration { color: #fff0f3; background: #3c0012
   .gallery-strip-decor { gap: .55rem; margin-bottom: 2rem; }
   .gallery-strip-decor img { width: min(28vw, 110px); border-width: 4px; }
 }
+
+/* Small phones: keep the album cover compact so the player and tracklist
+   appear without a long scroll. */
+@media (max-width: 600px) {
+  .album-cover {
+    width: min(52vw, 190px);
+    max-width: 190px;
+  }
+}
